@@ -48,6 +48,20 @@ static void Squeaky()
     Console.WriteLine(Identifier.Clean("1😀2😀3😀"));
 }
 
+static void JedliksToys()
+{
+    var car = RemoteControlCar.Buy();
+    Console.WriteLine(car.DistanceDisplay());
+    Console.WriteLine(car.BatteryDisplay());
+    car.Drive();
+    car.Drive();
+    Console.WriteLine(car.DistanceDisplay());
+    Console.WriteLine(car.BatteryDisplay());
+    for (int i = 0; i < 100; i++) car.Drive();
+    Console.WriteLine(car.DistanceDisplay());
+    Console.WriteLine(car.BatteryDisplay());
+}
+
 Console.Write("Please input the name of Exercism: ");
 string nameExercism = Console.ReadLine() ?? "";
 switch (nameExercism)
@@ -57,5 +71,6 @@ switch (nameExercism)
     case "Annalyn": Annalyn(); break;
     case "Manchester": Manchester(); break;
     case "Squeaky": Squeaky(); break;
+    case "JedliksToys": JedliksToys(); break;
     default: Console.WriteLine("Invalid input!"); break;
 }

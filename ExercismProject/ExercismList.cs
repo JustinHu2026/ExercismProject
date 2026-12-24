@@ -144,3 +144,26 @@ public static class Identifier
         return sb.ToString();
     }
 }
+
+
+class RemoteControlCar
+{
+    private int drivedMeters = 0;
+    private int restBattery = 100;
+
+    public static RemoteControlCar Buy() => new RemoteControlCar();
+
+    public string DistanceDisplay() => $"Driven {drivedMeters} meters";
+
+    public string BatteryDisplay() =>
+        restBattery > 0 ? $"Battery at {restBattery}%" : "Battery empty";
+
+    public void Drive()
+    {
+        if (restBattery > 0)
+        {
+            drivedMeters += 20;
+            restBattery -= 1;
+        }
+    }
+}
