@@ -1,4 +1,8 @@
-﻿namespace Exercism;
+﻿using System;
+using System.Text;
+
+namespace Exercism;
+
 
 public class BirdCount
 {
@@ -45,6 +49,7 @@ public class BirdCount
     }
 }
 
+
 public class Lasagna
 {
     private readonly int expectMiuntes = 40;
@@ -59,6 +64,7 @@ public class Lasagna
     public int ElapsedTimeInMinutes(int layer, int overMinutes) => PreparationTimeInMinutes(layer) + overMinutes;
 }
 
+
 public class QuestLogic
 {
     public static bool CanFastAttack(bool knightIsAwake) => !knightIsAwake;
@@ -72,6 +78,7 @@ public class QuestLogic
     public static bool CanFreePrisoner(bool knightIsAwake, bool archerIsAwake, bool prisonerIsAwake, bool petDogIsPresent)
         => !archerIsAwake && (petDogIsPresent || !knightIsAwake && prisonerIsAwake);
 }
+
 
 public class SecurityPassMaker
 {
@@ -114,3 +121,26 @@ public class SecurityJunior : Security { public override string Title { get; } =
 public class SecurityIntern : Security { public override string Title { get; } = "Security Intern"; }
 
 public class PoliceLiaison : Security { public override string Title { get; } = "Police Liaison Officer"; }
+
+
+public static class Identifier
+{
+    public static string Clean(string identifier)
+    {
+        var sb = new StringBuilder();
+        bool upperFlag = false; 
+        foreach (char c in identifier)
+        {
+            if (c == ' ') sb.Append('_');
+            else if (char.IsControl(c)) sb.Append("CTRL");
+            else if (c == '-') upperFlag = true;
+            else if (char.IsLetter(c) || c == '_')
+            {
+                if (c >= 'α' && c <= 'ω') continue;
+                sb.Append(upperFlag ? char.ToUpper(c) : c);
+                upperFlag = false;
+            }
+        }
+        return sb.ToString();
+    }
+}

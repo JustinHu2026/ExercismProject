@@ -41,6 +41,13 @@ static void Manchester()
     Console.WriteLine(spm2.GetDisplayName(new PoliceLiaison()));
 }
 
+static void Squeaky()
+{
+    Console.WriteLine(Identifier.Clean("my   Id"));
+    Console.WriteLine(Identifier.Clean("a-bc"));
+    Console.WriteLine(Identifier.Clean("1😀2😀3😀"));
+}
+
 Console.Write("Please input the name of Exercism: ");
 string nameExercism = Console.ReadLine() ?? "";
 switch (nameExercism)
@@ -49,5 +56,6 @@ switch (nameExercism)
     case "Lucian": Lucian(); break;
     case "Annalyn": Annalyn(); break;
     case "Manchester": Manchester(); break;
+    case "Squeaky": Squeaky(); break;
     default: Console.WriteLine("Invalid input!"); break;
 }
