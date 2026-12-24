@@ -1,0 +1,25 @@
+# ===== .NET / C# 编译输出 =====
+bin/
+obj/
+
+# ===== Visual Studio / VS 2026 =====
+.vs/
+*.user
+*.suo
+*.userprefs
+*.cache
+*.vsidx
+*.slnx.docstatenew
+*.docstates
+*.log
+
+# ===== IDE / 编辑器 =====
+.vscode/
+.idea/
+*.swp
+*.tmp
+
+# ===== 系统文件 =====
+Thumbs.db
+Desktop.ini
+.DS_Store
